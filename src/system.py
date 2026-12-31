@@ -31,8 +31,8 @@ class Params:
     S0: float = 500.0             # initial inventory [kg]
     ratio: float = 1.2            # renewable-H2 potential / demand (sizing); every
                                   # experiment sets it explicitly (base case 1.0)
-    EF: float = 0.4567            # grid emission factor [kgCO2/kWh]: CO2 component of the 2018-approved
-                                  # national consumption-side factor, applied against a CO2e limit
+    EF: float = 0.4567            # grid emission factor [kgCO2/kWh]: CO2 component of the national factor
+                                  # for purchased electricity (GIR 2018, 2014-2016 average), against a CO2e limit
     CI_cap: float = 4.0           # clean-H2 cap [kgCO2e/kgH2]
     c_unmet: float = 20000.0      # value of an unserved kg [KRW/kg]
     tariff_adder: float = 14.0    # energy-proportional surcharges [KRW/kWh]
