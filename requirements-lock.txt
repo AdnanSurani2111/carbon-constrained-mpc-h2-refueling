@@ -1,0 +1,10 @@
+# Exact versions with which every reported result was generated and the tests pass
+# (Python 3.13.16, Linux x86-64).  Install with:  pip install -r requirements-lock.txt
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+highspy==1.15.1
+lightgbm==4.7.0
+scikit-learn==1.9.1
+openpyxl==3.1.5
+pytest==9.1.1

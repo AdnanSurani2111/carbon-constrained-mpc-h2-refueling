@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "Code for: Carbon-constrained model predictive control of a wind-to-hydrogen refueling station"
+version: "1.0.0"
+date-released: "2026-12-31"
+license: MIT
+repository-code: "https://github.com/AdnanSurani2111/carbon-constrained-mpc-h2-refueling"
+authors:
+  - family-names: Ejaz
+    given-names: Muhammad Adnan
+    affiliation: "Department of Computer Engineering, Jeju National University"
+  - family-names: Naqvi
+    given-names: Syed Shehryar Ali
+    affiliation: "Department of Electronics Engineering, Jeju National University"
+  - family-names: Khan
+    given-names: Murad Ali
+    affiliation: "Department of Computer Engineering, Jeju National University"
+  - family-names: Faseeh
+    given-names: Muhammad
+    affiliation: "Department of Electronics Engineering, Jeju National University"
+  - family-names: Kim
+    given-names: Do-Hyeun
+    affiliation: "Department of Computer Engineering, Jeju National University"
+preferred-citation:
+  type: article
+  title: "Carbon-constrained model predictive control of a wind-to-hydrogen refueling station: storage reserves, accounting periods and operating limits"
+  authors:
+    - family-names: Ejaz
+      given-names: Muhammad Adnan
+    - family-names: Naqvi
+      given-names: Syed Shehryar Ali
+    - family-names: Khan
+      given-names: Murad Ali
+    - family-names: Faseeh
+      given-names: Muhammad
+    - family-names: Kim
+      given-names: Do-Hyeun
+  journal: "Sustainable Energy Technologies and Assessments"
+  status: submitted
+  year: 2026
