@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the article below."
-title: "Code for: Carbon-constrained model predictive control of a wind-to-hydrogen refueling station"
+title: "Code for: Carbon-constrained model predictive control of wind-based hydrogen production for a refueling station"
 version: "1.0.0"
 date-released: "2026-12-31"
 license: MIT
@@ -23,7 +23,7 @@ authors:
     affiliation: "Department of Computer Engineering, Jeju National University"
 preferred-citation:
   type: article
-  title: "Carbon-constrained model predictive control of a wind-to-hydrogen refueling station: storage reserves, accounting periods and operating limits"
+  title: "Carbon-constrained model predictive control of wind-based hydrogen production for a refueling station: storage reserves, accounting periods and operating limits"
   authors:
     - family-names: Ejaz
       given-names: Muhammad Adnan

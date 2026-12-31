@@ -1,4 +1,4 @@
-"""Diagnostics for the minimum-load experiment (2021/22, realisation 0, one 3.3 MW stack,
+"""Diagnostics for the minimum-load experiment (2021/22, realization 0, one 3.3 MW stack,
 10% minimum load): perfect-forecast MILP-MPC with a longer horizon, and with a value of the
 carbon budget equal to the dual of the period-total carbon constraint of the relaxed bound
 (about 640 KRW/kgCO2e; anticipative, used only to explain the gap to the bound).

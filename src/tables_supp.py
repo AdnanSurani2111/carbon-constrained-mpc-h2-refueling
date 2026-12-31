@@ -1,6 +1,6 @@
 """Supplementary versions of generated tables.
 
-Run after tables_main.py, tables_v18.py and tables_indicators.py.  Each table is
+Run after tables_main.py, tables_v18.py and tables_indicators.py (last table step).  Each table is
 copied to paper/S_<name>.tex with a supplementary label, and references to the
 main text are rewritten with the \\Mref macro of the Supplementary Material
 (numbers taken from the compiled main text, see make_crossrefs.py in the LaTeX folder).
@@ -8,8 +8,10 @@ main text are rewritten with the \\Mref macro of the Supplementary Material
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 PAP = Path(__file__).resolve().parents[1] / "paper"
 
 TABLES = (("tab_loyo.tex", "tab:S_loyo"), ("tab_loyopairs.tex", "tab:S_pairs"),
@@ -43,6 +45,9 @@ def main():
     from tables_v18 import harmonise_terms, caption_punctuation
     harmonise_terms()
     caption_punctuation()
+    # Then label the proposed methods, bold their best values and explain both in the captions.
+    from table_style import style_all
+    style_all()
 
 
 if __name__ == "__main__":

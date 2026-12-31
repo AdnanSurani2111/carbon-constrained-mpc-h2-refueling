@@ -70,7 +70,7 @@ def disaggregation_diagnostic():
     out = dict(det_persistence=rmse(Ddet[n0 - 1:N - 1], Ddet[n0:]),
                det_profile_naive=rmse(prof_naive(Ddet, v), Ddet[n0:]),
                prior_GRU_reported=1.492)
-    # event-level demand: the 36 scenario realisations (3 resource-years x 12 seeds)
+    # event-level demand: the 36 scenario realizations (3 resource-years x 12 seeds)
     dow = d.index.dayofweek.values
     M = daily_demand_models(d.kg.values, dow)["ewma"]
     acc = {"event_persistence": [], "event_profile_naive": [], "event_ewma_profile": []}

@@ -679,14 +679,14 @@ def run(controller, p: Params, sc: Scenario):
 
 
 # ----------------------------------------------------------------------------
-# Open-loop replay of a plan against realised data (inventory-error diagnostics)
+# Open-loop replay of a plan against realized data (inventory-error diagnostics)
 # ----------------------------------------------------------------------------
 def replay_plan(p: Params, sc: Scenario, t: int, g_plan, S0, Hp, Gp, m=None):
     """Execute the grid commitments planned at hour t for hours t..t+H-1 with the
-    REALISED wind and demand through the plant physics (rating, tank limits,
-    curtailment, carbon guard, heel).  Returns realised inventory and unmet kg
+    REALIZED wind and demand through the plant physics (rating, tank limits,
+    curtailment, carbon guard, heel).  Returns realized inventory and unmet kg
     per lead.  This is what the plan's inventory would have been without
-    re-planning, so S_plan - S_real is the physically realised inventory error."""
+    re-planning, so S_plan - S_real is the physically realized inventory error."""
     T = len(sc.D); H = len(g_plan); m = H if m is None else m
     S, Hc, Gc = S0, Hp, Gp
     Sr = np.full(H, np.nan); ur = np.zeros(H)
@@ -705,11 +705,11 @@ def replay_plan(p: Params, sc: Scenario, t: int, g_plan, S0, Hp, Gp, m=None):
 
 
 class InventoryCRMPC(MPC):
-    """Production-aware conformal reserve: the score is the realised open-loop
+    """Production-aware conformal reserve: the score is the realized open-loop
     inventory error of the controller's own past plans, e_{tau,k} = S_plan -
     S_real (replay_plan), so tank saturation, curtailment, rating limits and the
     carbon guard are reflected in the score.  Rolling split-conformal quantile
-    over the last `window` hours of fully realised plans, refreshed daily; until
+    over the last `window` hours of fully realized plans, refreshed daily; until
     `warm` hours of such scores exist, the supply-demand score reserve R0 is used."""
     def __init__(self, p, W_fc, D_fc, alpha, R0, window=24 * 28, warm=24 * 7,
                  cap=None, **kw):

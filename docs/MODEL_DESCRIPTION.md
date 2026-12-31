@@ -22,7 +22,7 @@ S_k >= S_min + R_{t,k} and the carbon budget at EVERY horizon prefix in the form
 (EF(G + sum_{j<=k} g_j) <= CI(H + sum_{j<k} h_j + g_k/k_e)); under monthly accounting the steps after a month boundary
 start an empty account. A 1e-3 KRW/kWh-per-step tie-break defers purchases among equal-price hours (`tie=-1` advances
 them). R_{t,k} is the rolling split-conformal (1-alpha) quantile of cumulative net-supply forecast errors over the last
-28 days of fully realised issue times, refreshed daily. `InventoryCRMPC` calibrates instead on the realised open-loop
+28 days of fully realized issue times, refreshed daily. `InventoryCRMPC` calibrates instead on the realized open-loop
 inventory errors of the controller's own past plans (`replay_plan`).
 
 **Solver.** Each controller keeps one persistent HiGHS model (`highspy`) per month-boundary position and updates costs,
@@ -39,7 +39,7 @@ trajectories; only the current-hour grid import is shared.
 ## Additions in the v18 revision
 
 * **Carbon formulations.** `Params.guard_mode = "wind"` credits the hydrogen that the
-  hour's realised wind can produce (within rating and free tank volume) in the plant
+  hour's realized wind can produce (within rating and free tank volume) in the plant
   guard, and the planner and the offline bound then impose Eq. (1) at every hour
   (`C_t <= 0`). The relaxed bound (`offline_lp`) enforces only the period total
   (period-end formulation). Hourly enforcement is the least restrictive online rule

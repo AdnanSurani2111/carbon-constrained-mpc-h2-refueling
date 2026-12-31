@@ -224,12 +224,25 @@ def fmt(x, d=2):
     return ("$-$" if x < 0 else "$+$") + f"{abs(x):.{d}f}"
 
 
+NICE = {"monthly": "Monthly accounting", "cumulative": "Cumulative accounting",
+        "fixedcap_monthly": "Monthly, fixed contract", "minload_cum": "Min.\\ load, cumulative, three modules",
+        "minload_mon": "Min.\\ load, monthly, three modules", "minload_cum1": "Min.\\ load, cumulative, one stack"}
+
+
 def latex(res):
     L = [r"\begin{table}[!htbp]", r"\centering",
-         r"\caption{Round-2 period-aware planner (RMR2) against the leave-one-year-out selected best baseline (union of all baseline families) and the round-1 planner. Costs: mean scoring-window dispatch cost (M~KRW); gap: mean difference of $J$ to the bound; $\Delta$: mean paired difference of dispatch cost (\%), with wins, per-year means, exact sign-flip $p$ over the three years and the terminal-adjusted difference $\Delta_J$.}",
+         r"\caption{Period-aware planning: RMR-MPC (proposed) against the best baseline in six regimes, leave-one-wind-year-out. "
+         r"RMR-MPC is selected as one family over all of its settings, and the best baseline over the union of all baseline "
+         r"families (rule-based, MPC, CR-MPC, month-aware and purchase-advancing variants, re-tuned over the reserve penalty, "
+         r"and with the minimum load MILP planners with 48-, 96- and 120-h horizons), both by the same leave-one-year-out rule. "
+         r"Costs are mean scoring-window dispatch costs (M~KRW). Gaps are mean differences of $J$ to the bound (\%), to the "
+         r"MIP dual bound with the minimum load. Bound: mean dispatch cost of the bound. $\Delta$: mean paired difference of "
+         r"dispatch cost of RMR-MPC relative to the best baseline (\%), with the scenarios in which RMR-MPC is cheaper, the exact "
+         r"sign-flip $p$ over the three wind years, the per-year means and the terminal-adjusted difference $\Delta_J$. "
+         r"Min.\ load: three 1.1~MW modules (12 scenarios) or one 3.3~MW stack (6 scenarios), otherwise 36 scenarios.}",
          r"\label{tab:mr2}", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
          r"\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrlll}", r"\toprule",
-         r" & \multicolumn{2}{c}{Best baseline} & \multicolumn{2}{c}{RMR2} & PF-MR & Bound & \multicolumn{3}{c}{$\Delta$ RMR2 vs best baseline}\\",
+         r" & \multicolumn{2}{c}{Best baseline} & \multicolumn{2}{c}{RMR-MPC (proposed)} & PF-MR & Bound & \multicolumn{3}{c}{$\Delta$ RMR-MPC vs best baseline}\\",
          r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){8-10}",
          r"Regime & cost & gap & cost & gap & gap & cost & mean (wins), $p$ & per year & $\Delta_J$\\", r"\midrule"]
     for r in res:
@@ -238,7 +251,7 @@ def latex(res):
             continue
         p = P.get("RMR2 vs Best-baseline")
         pf = [v for k, v in S.items() if k.startswith("PF-MR")]
-        L.append(" & ".join([r["name"].replace("_", " "), f"{S['Best-baseline']['cost']:.2f}", f"{S['Best-baseline']['gapJ']:.2f}",
+        L.append(" & ".join([NICE.get(r["name"], r["name"].replace("_", " ")), f"{S['Best-baseline']['cost']:.2f}", f"{S['Best-baseline']['gapJ']:.2f}",
                              f"{S['RMR2']['cost']:.2f}", f"{S['RMR2']['gapJ']:.2f}",
                              f"{pf[0]['gapJ']:.2f}" if pf else "--", f"{S['Bound']['cost']:.2f}",
                              f"{fmt(p['mean'])} ({p['wins']}/{p['n']}), {p['p_year']:.2f}",

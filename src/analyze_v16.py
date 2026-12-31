@@ -244,10 +244,8 @@ def write_main_tables(s, pr, r):
          r"Controller & Cost (M KRW) & $J$ (M KRW) & Gap$_J$ (\%) & Grid (M KRW) & Unmet (kg) & DSR & CI$^{a}$ & $S_T$ (kg)\\",
          r"\midrule"]
     for lab, x in s.iterrows():
-        name = lab + (" (proposed)" if lab == "CR-MPC" else "")
-        c = f"{x.cost:.2f} $\\pm$ {x.cost_sd:.2f}"
-        if lab == "CR-MPC": c = r"\textbf{" + c + "}"
-        L.append(f"{name} & {c} & {x.J:.2f} & {x.gapJ:.1f} & {x.grid:.2f} & {x.unmet:.0f} & {x.DSR:.3f} & "
+        c = f"{x.cost:.2f} $\\pm$ {x.cost_sd:.2f}"   # labels and bold: table_style.py (last table step)
+        L.append(f"{lab} & {c} & {x.J:.2f} & {x.gapJ:.1f} & {x.grid:.2f} & {x.unmet:.0f} & {x.DSR:.3f} & "
                  f"{x.CI:.2f} & {x.S_T:.0f}\\\\")
         if lab in ("RB-TOU", "CR-MPC (inventory score)", "PF-MPC"): L.append(r"\midrule")
     L += [r"\bottomrule", r"\end{tabular}}", r"\\[2pt]\raggedright\footnotesize $^{a}$ Realized cumulative "

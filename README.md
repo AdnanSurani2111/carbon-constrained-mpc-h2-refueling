@@ -1,14 +1,15 @@
-# Carbon-constrained MPC for a wind-to-hydrogen refueling station
+# Carbon-constrained MPC of wind-based hydrogen production for a refueling station
 
 Simulation and analysis code for the article
 
 > M. A. Ejaz, S. S. A. Naqvi, M. A. Khan, M. Faseeh, D.-H. Kim. *Carbon-constrained model predictive
-> control of a wind-to-hydrogen refueling station: storage reserves, accounting periods and operating
-> limits.* Submitted to *Sustainable Energy Technologies and Assessments*, 2026.
+> control of wind-based hydrogen production for a refueling station: storage reserves, accounting
+> periods and operating limits.* Submitted to *Sustainable Energy Technologies and Assessments*, 2026.
 
-The code schedules a grid-assisted wind-to-hydrogen refueling station (the Hamdeok station on Jeju
-Island, Republic of Korea, with a 3.3 MW electrolyzer) under a per-kilogram carbon-intensity limit,
-with monthly or cumulative carbon accounting. It contains:
+The code schedules grid-assisted wind-based hydrogen production at the 3.3 MW Haengwon electrolysis
+site on Jeju Island, Republic of Korea, which supplies the Hamdeok refueling station by tube trailer,
+under a per-kilogram carbon-intensity limit with monthly or cumulative carbon accounting. The model
+pools the site buffer, trailers and station tank into one inventory. It contains:
 
 * the reconstruction of hourly filling events from daily station records;
 * causal wind forecasts (persistence, climatology, blend, per-lead LightGBM) and demand forecasts;
@@ -77,6 +78,7 @@ rebuilds the tables (`paper/`) and compares them with the checksums in
 | `src/experiment.py`, `src/run_experiments.py` | Scenario construction and the simulation stages |
 | `src/run_mr.py`, `src/run_mr2.py`, `src/stages_mr2.py` | Simulation stages of the period-aware planner |
 | `src/analyze_*.py`, `src/tables_*.py` | Leave-one-year-out selection, statistics and LaTeX tables (`analyze_tariff.py`: industrial (Gap) II against (Eul) tariff) |
+| `src/table_style.py` | Marks the proposed methods (CR-MPC, RMR-MPC) in the tables and sets their best values in bold |
 | `src/tiebreak_check.py`, `src/minload_diag.py` | Tie-break optimality and minimum-load diagnostics |
 | `src/analog_skill2.py` | Skill of the analog wind scenarios used by the period-aware planner |
 | `tests/` | Reconstruction, mass balance, carbon guard and planner consistency, month-boundary resets, minimum load, conformal rank, bound validity, table regeneration |

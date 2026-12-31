@@ -10,8 +10,8 @@ Round-1 code (mr_mpc.py) is imported unchanged; this module adds
                (and serving demand) now or later in the same accounting period, because every
                scenario 'knows' it will be able to buy at the cheapest hours later.  Receding-
                horizon re-planning then defers purchases repeatedly and budget expires unused
-               at the period end (diagnosed in review/round2/improvement_log.md).  rho < 1
-               breaks this tie in favour of serving demand now (and of buying late, when the
+               at the period end.  rho < 1
+               breaks this tie in favor of serving demand now (and of buying late, when the
                purchase only builds stock), the standard discounting of receding-horizon plans
                whose later parts are less likely to be executed.  rho = 1: round-1 planner.
       weights  non-uniform scenario weights (default uniform).

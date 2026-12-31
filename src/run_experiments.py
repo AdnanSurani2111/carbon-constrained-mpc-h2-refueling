@@ -2,8 +2,8 @@
 Experiment driver.
 
 Protocol (every stage)
-  * Scenarios: resource-year (2020/21, 2021/22, 2022/23) x demand realisation; 36
-    scenarios (12 realisations per year) for the main stages, 12 (4 per year) for the
+  * Scenarios: resource-year (2020/21, 2021/22, 2022/23) x demand realization; 36
+    scenarios (12 realizations per year) for the main stages, 12 (4 per year) for the
     regime map and sensitivities, 6 (2 per year) for the minimum-load stages.
   * Each stage runs the full hyper-parameter grid of every controller on every scenario;
     settings are selected leave-one-resource-year-out in the analysis (analyze_v16.py,
@@ -34,7 +34,7 @@ BUILD_KEYS = ("profile", "wcap", "plant", "fc", "days")
 
 def reserve_diagnostics(ctl, R, sc, p, df, scores=None):
     """Physical check of the reserve: (i) coverage of the score used for
-    calibration, (ii) coverage of the REALISED open-loop inventory error of each
+    calibration, (ii) coverage of the REALIZED open-loop inventory error of each
     committed plan (replayed through the plant physics), (iii) closed-loop reserve
     breaches and unmet demand conditional on them."""
     T = len(sc.D); out = {}
@@ -374,7 +374,7 @@ def stage_jobs(stage):
         return [(dict(BASE, guard_mode="wind"), "Offline-prefix", None, y, sd) for y, sd in S36]
     if stage == "windguard_monthly":
         return grid_jobs(dict(BASE, guard_mode="wind", cap_period="monthly"), S36)
-    if stage == "chrono":          # held-out 2022/23 (12 realisations); selection years 4 each
+    if stage == "chrono":          # held-out 2022/23 (12 realizations); selection years 4 each
         return grid_jobs(dict(BASE, fc="chrono"), S_CHRONO, small=True)
     if stage == "chrono_monthly":
         return grid_jobs(dict(BASE, fc="chrono", cap_period="monthly"), S_CHRONO, small=True)

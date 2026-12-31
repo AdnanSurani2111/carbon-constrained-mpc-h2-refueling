@@ -1,5 +1,5 @@
 """Stage definitions for run_mr2.py.  Every stage that was run is listed here (none removed),
-so the set of configurations tried can be audited (see review/round2/improvement_log.md)."""
+so the set of configurations tried can be audited."""
 from run_mr2 import MON, BASE, MOD3, YEARS, TRAIN, rmr2, cart
 
 S12 = range(12)

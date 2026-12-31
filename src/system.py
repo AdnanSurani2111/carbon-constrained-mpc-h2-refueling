@@ -48,7 +48,7 @@ class Params:
     V_T: float = 4000.0           # terminal inventory value [KRW/kg] (planning and
                                   # bound-comparable objective)
     guard_mode: str = "conservative"  # carbon guard: "conservative" (same-hour wind
-                                  # production ignored) or "wind" (realised same-hour wind
+                                  # production ignored) or "wind" (realized same-hour wind
                                   # production counted, i.e. Eq. (1) at every hour)
     split_cap: float = 0.0        # split-inventory bound (sensitivity): transfer capacity from the
                                   # plant tank to the station tank [kg/h]; 0 = pooled inventory

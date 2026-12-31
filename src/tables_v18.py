@@ -182,7 +182,7 @@ def estimands_supp():
     L = [r"\begin{table}[!htbp]", r"\centering",
          r"\caption{Two estimands of a cost difference (36 scenarios): mean and median of scenario-level relative "
          r"differences $100(c_A/c_B-1)$, and relative difference of mean costs $100(\bar c_A/\bar c_B-1)$; absolute mean "
-         r"difference in M KRW.}", r"\label{tab:S_est}", r"\small", r"\begin{tabular}{llrrrr}", r"\toprule",
+         r"difference in M KRW.}", r"\label{tab:S_est}", r"\small", r"\begin{adjustbox}{max width=\textwidth}\begin{tabular}{llrrrr}", r"\toprule",
          r"Accounting & A vs B & Mean (\%) & Median (\%) & Of means (\%) & $\Delta$ (M KRW)\\", r"\midrule"]
     for st, nm in (("rev", "Cumulative"), ("monthly", "Monthly")):
         for i, e in enumerate(R["estimands"][st]):
@@ -190,7 +190,7 @@ def estimands_supp():
                      f"{e['mean_paired_pct']:+.2f} & {e['median_paired_pct']:+.2f} & {e['diff_of_means_pct']:+.2f} & {e['diff_MKRW']:+.2f}\\\\")
         L.append(r"\midrule")
     L[-1] = r"\bottomrule"
-    L += [r"\end{tabular}", r"\end{table}"]
+    L += [r"\end{tabular}\end{adjustbox}", r"\end{table}"]
     _w("S_tab_est.tex", L)
 
 
@@ -323,7 +323,7 @@ def harmonise_terms():
                      ("constraint-feasible offline bound", "guard bound"), ("feasible offline bound", "guard bound"),
                      ("feasible bound", "guard bound"), ("Feasible bound", "Guard bound"),
                      ("(R=0)", "($R=0$)"), ("(tuned R)", "(tuned $R$)"), ("(N=10)", "($N=10$)"),
-                     (" & -0.0 & ", " & 0.0 & "), ("& +0.000 &", "& 0.000 &"), ("& +0.00 &", "& 0.00 &")):
+                     (" & -0.0 & ", " & 0.0 & "), ("& +0.000 &", "& 0.000 &"), ("& +0.00 &", "& 0.00 &"), (" & -0.00 & ", " & 0.00 & ")):
             s = s.replace(a, b)
         if s != s0:
             f.write_text(s, newline="\n")
